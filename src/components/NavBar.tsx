@@ -3,10 +3,10 @@ import { useTheme } from '../theme/ThemeContext'
 import { Logo } from './Logo'
 
 const NAV_LINKS = [
-  { to: '/', label: 'Dashboard', end: true },
-  { to: '/creditors', label: 'Creditors' },
-  { to: '/payments', label: 'Payments' },
-  { to: '/analytics', label: 'Analytics' },
+  { to: '/dashboard', label: 'Dashboard', end: true },
+  { to: '/dashboard/creditors', label: 'Creditors' },
+  { to: '/dashboard/payments', label: 'Payments' },
+  { to: '/dashboard/analytics', label: 'Analytics' },
 ]
 
 export function NavBar() {

@@ -31,34 +31,36 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-line bg-bg px-6 py-6">
-      <div className="flex items-center justify-between">
-        <Logo />
-        <div className="flex items-center gap-2">
-          <a href="#" aria-label="LinkedIn" className="flex h-8 w-8 items-center justify-center rounded text-muted outline-none transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-            <LinkedInIcon />
-          </a>
-          <a href="#" aria-label="X" className="flex h-8 w-8 items-center justify-center rounded text-muted outline-none transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-            <XIcon />
-          </a>
-          <a href="#" aria-label="GitHub" className="flex h-8 w-8 items-center justify-center rounded text-muted outline-none transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-            <GitHubIcon />
-          </a>
+    <footer className="border-t border-line bg-bg px-6 md:px-8 lg:px-11 py-6">
+      <div className="mx-auto w-full max-w-7xl 2xl:max-w-8xl 3xl:max-w-9xl">
+        <div className="flex items-center justify-between">
+          <Logo />
+          <div className="flex items-center gap-2">
+            <a href="#" aria-label="LinkedIn" className="flex h-8 w-8 items-center justify-center rounded text-muted outline-none transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <LinkedInIcon />
+            </a>
+            <a href="#" aria-label="X" className="flex h-8 w-8 items-center justify-center rounded text-muted outline-none transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <XIcon />
+            </a>
+            <a href="#" aria-label="GitHub" className="flex h-8 w-8 items-center justify-center rounded text-muted outline-none transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <GitHubIcon />
+            </a>
+          </div>
         </div>
-      </div>
 
-      <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
-        <p className="text-micro text-muted">© {year} Creditor Tracker. All rights reserved.</p>
-        <div className="flex items-center gap-4 text-micro">
-          <Link to="/privacy" className="text-muted transition-colors hover:text-fg">
-            Privacy
-          </Link>
-          <Link to="/terms" className="text-muted transition-colors hover:text-fg">
-            Terms
-          </Link>
-          <Link to="/security" className="text-muted transition-colors hover:text-fg">
-            Security
-          </Link>
+        <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
+          <p className="text-micro text-muted">© {year} Creditor Tracker. All rights reserved.</p>
+          <div className="flex items-center gap-4 text-micro">
+            <Link to="/privacy" className="text-muted transition-colors hover:text-fg">
+              Privacy
+            </Link>
+            <Link to="/terms" className="text-muted transition-colors hover:text-fg">
+              Terms
+            </Link>
+            <Link to="/security" className="text-muted transition-colors hover:text-fg">
+              Security
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

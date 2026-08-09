@@ -12,7 +12,7 @@ export function LoginPage() {
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
 
-  if (user) return <Navigate to="/" replace />
+  if (user) return <Navigate to="/dashboard" replace />
 
   const passwordTooShort = password.length > 0 && password.length < 8
 
@@ -26,7 +26,7 @@ export function LoginPage() {
       setError(error)
       return
     }
-    navigate('/')
+    navigate('/dashboard')
   }
 
   return (

@@ -9,7 +9,7 @@ function CreditorRow({ creditor }: { creditor: CreditorListItem }) {
   return (
     <tr>
       <td className="border-b border-line px-4 py-4">
-        <Link to={`/debts/${creditor.id}`} className="flex items-center gap-3 group">
+        <Link to={`/dashboard/debts/${creditor.id}`} className="flex items-center gap-3 group">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-caption font-semibold text-fg">
             {initials(creditor.name)}
           </span>
