@@ -48,8 +48,8 @@ export function Footer() {
       </div>
 
       <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
-        <p className="text-sm text-muted">© {year} Creditor Tracker. All rights reserved.</p>
-        <div className="flex items-center gap-4 text-sm">
+        <p className="text-micro text-muted">© {year} Creditor Tracker. All rights reserved.</p>
+        <div className="flex items-center gap-4 text-micro">
           <Link to="/privacy" className="text-muted transition-colors hover:text-fg">
             Privacy
           </Link>

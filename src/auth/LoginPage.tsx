@@ -31,26 +31,23 @@ export function LoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-bg px-4">
-      <div className="w-full max-w-sm rounded-lg border border-line bg-surface p-8">
+      <div className="w-full max-w-sm rounded-card border border-line bg-surface p-8 shadow-lacquer">
         <Logo withWordmark={false} size="lg" className="mb-6 justify-center" />
 
-        <h1 className="mb-1 text-center font-display text-3xl font-bold text-fg">Sign in</h1>
-        <p className="mb-6 text-center text-sm text-muted">
+        <h1 className="mb-1 text-center font-display text-display-md text-fg">Sign in</h1>
+        <p className="mb-6 text-center text-body-sm text-muted">
           Access your creditors, schedules, and analytics.
         </p>
 
         {error && (
-          <p className="mb-4 rounded-md border border-danger bg-danger/10 px-3 py-2 text-sm text-danger">
+          <p className="mb-4 rounded-card border border-danger bg-danger/10 px-3 py-2 text-body-sm text-danger">
             {error}
           </p>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label
-              htmlFor="email"
-              className="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted"
-            >
+            <label htmlFor="email" className="mb-1 block text-eyebrow uppercase text-muted">
               Email
             </label>
             <input
@@ -60,18 +57,15 @@ export function LoginPage() {
               placeholder="you@company.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-md border border-line bg-bg px-3 py-2 text-fg outline-none focus:border-accent"
+              className="w-full rounded-card border border-line bg-bg px-3 py-2 text-fg outline-none focus:border-accent"
             />
           </div>
           <div>
             <div className="mb-1 flex items-center justify-between">
-              <label
-                htmlFor="password"
-                className="block text-xs font-semibold uppercase tracking-wide text-muted"
-              >
+              <label htmlFor="password" className="block text-eyebrow uppercase text-muted">
                 Password
               </label>
-              <Link to="/forgot-password" className="text-xs text-accent hover:underline">
+              <Link to="/forgot-password" className="text-caption text-accent hover:underline">
                 Forgot?
               </Link>
             </div>
@@ -82,14 +76,14 @@ export function LoginPage() {
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-md border border-line bg-bg px-3 py-2 text-fg outline-none focus:border-accent"
+              className="w-full rounded-card border border-line bg-bg px-3 py-2 text-fg outline-none focus:border-accent"
             />
             {passwordTooShort && (
-              <p className="mt-1 text-xs text-danger">Password must be at least 8 characters.</p>
+              <p className="mt-1 text-caption text-danger">Password must be at least 8 characters.</p>
             )}
           </div>
 
-          <label className="flex items-center gap-2 text-sm text-muted">
+          <label className="flex items-center gap-2 text-body-sm text-muted">
             <input
               type="checkbox"
               checked={remember}
@@ -102,12 +96,12 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-md bg-accent px-4 py-2 text-sm font-bold uppercase tracking-wide text-accent-fg outline-none transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
+            className="w-full rounded-card bg-accent px-4 py-2 text-button uppercase text-accent-fg outline-none transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
           >
             {submitting ? 'Signing in…' : 'Sign in'}
           </button>
 
-          <p className="text-center text-sm text-muted">
+          <p className="text-center text-body-sm text-muted">
             No account?{' '}
             <Link to="/request-access" className="text-accent hover:underline">
               Request access

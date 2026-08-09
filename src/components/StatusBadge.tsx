@@ -38,7 +38,7 @@ export function StatusBadge({ status }: { status: CreditorStatus }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border bg-transparent px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${text} ${border}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border bg-transparent px-2.5 py-1 text-eyebrow-sm uppercase ${text} ${border}`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
       {label}

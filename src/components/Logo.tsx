@@ -10,22 +10,20 @@ const badgeSizes = {
 }
 
 const wordmarkSizes = {
-  sm: 'text-lg',
-  lg: 'text-2xl',
+  sm: 'text-display-xs',
+  lg: 'text-display-sm',
 }
 
 export function Logo({ withWordmark = true, size = 'sm', className = '' }: LogoProps) {
   return (
     <div className={`flex items-center gap-2 ${className}`}>
       <span
-        className={`flex items-center justify-center rounded bg-accent font-display font-bold text-accent-fg ${badgeSizes[size]}`}
+        className={`flex items-center justify-center rounded-card bg-accent font-display font-bold text-accent-fg ${badgeSizes[size]}`}
       >
         CT
       </span>
       {withWordmark && (
-        <span className={`font-display font-bold text-fg ${wordmarkSizes[size]}`}>
-          Creditor Tracker
-        </span>
+        <span className={`font-display text-fg ${wordmarkSizes[size]}`}>Creditor Tracker</span>
       )}
     </div>
   )

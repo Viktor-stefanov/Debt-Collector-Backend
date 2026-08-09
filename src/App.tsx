@@ -9,7 +9,7 @@ import { DebtDetailPage } from './pages/DebtDetailPage'
 
 function Placeholder({ label }: { label: string }) {
   return (
-    <p className="text-2xl font-black tracking-tight text-fg">
+    <p className="font-display text-display-lg text-fg">
       {label} <span className="text-accent">·</span>
     </p>
   )

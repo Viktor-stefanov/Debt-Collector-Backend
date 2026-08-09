@@ -23,7 +23,7 @@ export function NavBar() {
               to={to}
               end={end}
               className={({ isActive }) =>
-                `text-xs font-semibold uppercase tracking-wide transition-colors ${
+                `text-eyebrow uppercase transition-colors ${
                   isActive ? 'text-accent' : 'text-muted hover:text-fg'
                 }`
               }
