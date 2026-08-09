@@ -1,0 +1,133 @@
+import { useParams } from 'react-router-dom'
+import { useCreditorDetail } from '../lib/creditors'
+import { formatCurrency, formatDate, formatRate, initials } from '../lib/format'
+import { StatusBadge } from '../components/StatusBadge'
+
+function StatCard({ label, value, sublabel }: { label: string; value: string; sublabel: string }) {
+  return (
+    <div className="rounded-lg border border-line bg-surface p-4">
+      <p className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</p>
+      <p className="mt-1 font-display text-2xl font-black text-fg">{value}</p>
+      <p className="mt-1 text-xs text-muted">{sublabel}</p>
+    </div>
+  )
+}
+
+export function DebtDetailPage() {
+  const { creditorId } = useParams<{ creditorId: string }>()
+  const { data, isPending, error } = useCreditorDetail(creditorId!)
+
+  if (isPending) return <p className="text-muted">Loading debt detail…</p>
+  if (error) return <p className="text-danger">Failed to load debt: {error.message}</p>
+
+  return (
+    <div className="w-full max-w-5xl px-6 py-10">
+      <div className="mb-8 flex items-center gap-4 border-b border-line pb-6">
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-line text-lg font-semibold text-fg">
+          {initials(data.name)}
+        </span>
+        <div className="flex-1">
+          <div className="flex items-center gap-3">
+            <h1 className="font-display text-2xl font-black text-fg">{data.name}</h1>
+            <StatusBadge status={data.status} />
+          </div>
+          <p className="mt-1 text-sm text-muted">
+            Reference {data.reference} · {data.term_months}-month term · {formatRate(data.interest_rate)}
+          </p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-4 gap-4">
+        <StatCard label="Outstanding" value={formatCurrency(data.outstanding_amount)} sublabel="Remaining balance" />
+        <StatCard
+          label="Original principal"
+          value={formatCurrency(data.original_principal)}
+          sublabel={`Borrowed over ${data.term_months} months`}
+        />
+        <StatCard
+          label="Next payment"
+          value={data.next_payment_amount ? formatCurrency(data.next_payment_amount) : '—'}
+          sublabel={data.next_payment_date ? `Due ${formatDate(data.next_payment_date)}` : 'No payment due'}
+        />
+        <StatCard label="Interest rate" value={formatRate(data.interest_rate)} sublabel="Annual, fixed" />
+      </div>
+
+      <div className="mt-6 rounded-lg border border-line bg-surface p-4">
+        <div className="mb-2 flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-muted">
+          <span>Repayment progress</span>
+          <span>
+            {formatCurrency(data.repaid_amount)} of {formatCurrency(data.original_principal)} repaid ·{' '}
+            {data.repaid_percentage}%
+          </span>
+        </div>
+        <div className="h-2 w-full overflow-hidden rounded-full bg-line">
+          <div className="h-full rounded-full bg-accent" style={{ width: `${data.repaid_percentage}%` }} />
+        </div>
+      </div>
+
+      <div className="mt-6 grid grid-cols-2 gap-6">
+        <div>
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="font-display text-lg font-bold text-fg">Payment schedule</h2>
+            <span className="text-xs text-muted">Next {data.payment_schedule.length}</span>
+          </div>
+          <table className="w-full border-collapse text-left">
+            <thead>
+              <tr className="border-b border-line text-xs font-semibold uppercase tracking-wide text-muted">
+                <th className="px-2 pb-2">Due</th>
+                <th className="px-2 pb-2">Amount</th>
+                <th className="px-2 pb-2">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.payment_schedule.map((entry) => (
+                <tr key={entry.due_date}>
+                  <td className="border-b border-line px-2 py-3 text-sm text-fg">{formatDate(entry.due_date)}</td>
+                  <td className="border-b border-line px-2 py-3 text-sm font-semibold text-fg">
+                    {formatCurrency(entry.amount)}
+                  </td>
+                  <td className="border-b border-line px-2 py-3">
+                    <span
+                      className={`text-xs font-semibold uppercase tracking-wide ${
+                        entry.status === 'due_next' ? 'text-accent' : 'text-muted'
+                      }`}
+                    >
+                      {entry.status === 'due_next' ? 'Due next' : 'Scheduled'}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="font-display text-lg font-bold text-fg">Payment history</h2>
+            <span className="text-xs text-muted">{data.payment_history.length} payments recorded</span>
+          </div>
+          <table className="w-full border-collapse text-left">
+            <thead>
+              <tr className="border-b border-line text-xs font-semibold uppercase tracking-wide text-muted">
+                <th className="px-2 pb-2">Paid</th>
+                <th className="px-2 pb-2">Method</th>
+                <th className="px-2 pb-2">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.payment_history.map((entry) => (
+                <tr key={`${entry.paid_date}-${entry.method}`}>
+                  <td className="border-b border-line px-2 py-3 text-sm text-fg">{formatDate(entry.paid_date)}</td>
+                  <td className="border-b border-line px-2 py-3 text-sm text-muted">{entry.method ?? '—'}</td>
+                  <td className="border-b border-line px-2 py-3 text-sm font-semibold text-mint-500">
+                    {formatCurrency(entry.amount)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  )
+}

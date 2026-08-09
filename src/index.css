@@ -1,0 +1,83 @@
+@import "@fontsource/archivo/400.css";
+@import "@fontsource/archivo/600.css";
+@import "@fontsource/archivo/700.css";
+@import "@fontsource/bodoni-moda/700.css";
+@import "@fontsource/bodoni-moda/900.css";
+@import "tailwindcss";
+
+:root {
+  /* semantic tokens — dark is the default theme */
+  --bg: var(--color-noir-950);
+  --surface: var(--color-noir-900);
+  --line: var(--color-noir-700);
+  --fg: var(--color-diamond);
+  --muted: var(--color-ash-400);
+  --accent: var(--color-gold-500);
+  --accent-hover: var(--color-gold-400);
+  --accent-fg: var(--color-noir-950);
+  --danger: var(--color-ferrari-500);
+}
+
+:root[data-theme="light"] {
+  --bg: var(--color-diamond);
+  --surface: var(--color-ash-100);
+  --line: var(--color-ash-300);
+  --fg: var(--color-noir-950);
+  --muted: var(--color-ash-500);
+  --accent: var(--color-gold-600);
+  --accent-hover: var(--color-gold-700);
+  --danger: var(--color-ferrari-600);
+}
+
+@theme {
+  --font-display: "Bodoni Moda", serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  /* NOIR — backgrounds, surfaces, borders */
+  --color-noir-950: #0a0908;
+  --color-noir-900: #121110;
+  --color-noir-800: #1b1917;
+  --color-noir-700: #262320;
+  --color-noir-600: #35312c;
+
+  /* ASH / DIAMOND — muted + secondary text, light surfaces */
+  --color-ash-500: #6b6f73;
+  --color-ash-400: #8b9096;
+  --color-ash-300: #acb2b8;
+  --color-ash-200: #cbd1d6;
+  --color-ash-100: #e6eaee;
+  --color-diamond: #f1f5f8;
+
+  /* GOLD — the only primary accent */
+  --color-gold-700: #8a6a14;
+  --color-gold-600: #a9841d;
+  --color-gold-500: #c9a227;
+  --color-gold-400: #dfbe55;
+  --color-gold-300: #f0da96;
+
+  /* FERRARI — errors, overdue, destructive */
+  --color-ferrari-700: #9e0b08;
+  --color-ferrari-600: #c21109;
+  --color-ferrari-500: #e01b0e;
+  --color-ferrari-400: #ff3b24;
+
+  /* MINT — paid / settled status badges only */
+  --color-mint-500: #2f9e6b;
+
+  /* semantic — theme-aware, swap value per [data-theme] above */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+}
