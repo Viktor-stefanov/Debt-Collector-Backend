@@ -7,13 +7,13 @@ type Step = {
 const STEPS: Step[] = [
   {
     numeral: '01',
-    title: 'Add the creditor',
+    title: 'Add the client',
     body: 'Name, amount, and who they are. A supplier, a landlord, the friend who floated you a van deposit — one entry each, thirty seconds a piece.',
   },
   {
     numeral: '02',
     title: 'Set the terms',
-    body: 'Instalments, interest, first due date. Creditor Tracker builds the full schedule and does the arithmetic you have been doing in a notes app.',
+    body: 'Instalments, interest, first due date. Client Tracker builds the full schedule and does the arithmetic you have been doing in a notes app.',
   },
   {
     numeral: '03',

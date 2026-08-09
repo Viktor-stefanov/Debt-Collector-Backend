@@ -1,12 +1,16 @@
 import { Routes, Route, Outlet, Navigate } from 'react-router-dom'
 import { useAuth } from './auth/AuthContext'
-import { LoginPage } from './auth/LoginPage'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { NavBar } from './components/NavBar'
 import { Footer } from './components/Footer'
 import { ComingSoonPage } from './components/ComingSoonPage'
-import { CreditorsPage } from './pages/CreditorsPage'
-import { DebtDetailPage } from './pages/DebtDetailPage'
+import { NotFoundPage } from './components/NotFoundPage'
+import { LoginPage } from './pages/auth/LoginPage'
+import { RegisterPage } from './pages/auth/RegisterPage'
+import { ClientsPage } from './pages/ClientsPage'
+import { ClientDetailPage } from './pages/ClientDetailPage'
+import { NewClientPage } from './pages/NewClientPage'
+import { UsersPage } from './pages/UsersPage'
 import { LandingPage } from './pages/landing/LandingPage'
 
 function Placeholder({ label }: { label: string }) {
@@ -41,7 +45,7 @@ function App() {
     <Routes>
       <Route path="/" element={<LandingRoute />} />
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/signup" element={<ComingSoonPage title="Create free account" />} />
+      <Route path="/signup" element={<RegisterPage />} />
       <Route path="/forgot-password" element={<ComingSoonPage title="Forgot password" />} />
       <Route path="/request-access" element={<ComingSoonPage title="Request access" />} />
       <Route path="/privacy" element={<ComingSoonPage title="Privacy" />} />
@@ -57,11 +61,15 @@ function App() {
         }
       >
         <Route index element={<Placeholder label="Dashboard" />} />
-        <Route path="creditors" element={<CreditorsPage />} />
-        <Route path="debts/:creditorId" element={<DebtDetailPage />} />
+        <Route path="clients" element={<ClientsPage />} />
+        <Route path="clients/new" element={<NewClientPage />} />
+        <Route path="clients/:clientId" element={<ClientDetailPage />} />
+        <Route path="users" element={<UsersPage />} />
         <Route path="payments" element={<Placeholder label="Payments" />} />
         <Route path="analytics" element={<Placeholder label="Analytics" />} />
       </Route>
+
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )
 }

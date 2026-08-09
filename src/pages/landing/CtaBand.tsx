@@ -13,7 +13,7 @@ export function CtaBand() {
 
         <div className="flex flex-col items-start gap-3.5">
           <p className="max-w-[44ch] text-body md:text-body-lg 2xl:text-body-xl text-accent-fg/80">
-            Set up your first creditor in under two minutes. Keep it free until you are tracking
+            Set up your first client in under two minutes. Keep it free until you are tracking
             five.
           </p>
           {/* Focus ring uses the dark token, not the usual accent one — this button sits on gold. */}

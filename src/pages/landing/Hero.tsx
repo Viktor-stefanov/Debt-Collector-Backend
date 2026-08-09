@@ -15,7 +15,7 @@ export function Hero() {
         </h1>
 
         <p className="max-w-[58ch] text-body text-muted md:text-body-lg 2xl:text-body-xl">
-          Every supplier, every schedule, every due date in one black-and-gold ledger. Creditor
+          Every supplier, every schedule, every due date in one black-and-gold ledger. Client
           Tracker tells you what leaves your account next — before it does.
         </p>
 
@@ -36,7 +36,7 @@ export function Hero() {
         </div>
 
         <p className="text-caption text-muted/70">
-          Free while you have fewer than five creditors. No card.
+          Free while you have fewer than five clients. No card.
         </p>
       </div>
     </section>

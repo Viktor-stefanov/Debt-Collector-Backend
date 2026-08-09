@@ -1,23 +1,31 @@
 import { NavLink } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext'
 import { useTheme } from '../theme/ThemeContext'
 import { Logo } from './Logo'
 
-const NAV_LINKS = [
+type NavItem = { to: string; label: string; end?: boolean }
+
+const NAV_LINKS: NavItem[] = [
   { to: '/dashboard', label: 'Dashboard', end: true },
-  { to: '/dashboard/creditors', label: 'Creditors' },
+  { to: '/dashboard/clients', label: 'Clients' },
   { to: '/dashboard/payments', label: 'Payments' },
   { to: '/dashboard/analytics', label: 'Analytics' },
 ]
 
+const ADMIN_LINK: NavItem = { to: '/dashboard/users', label: 'Users' }
+
 export function NavBar() {
   const { theme, toggleTheme } = useTheme()
+  const { user } = useAuth()
+
+  const links = user?.is_admin ? [...NAV_LINKS, ADMIN_LINK] : NAV_LINKS
 
   return (
     <nav className="flex items-center justify-between border-b border-line bg-bg px-6 py-4">
       <Logo />
       <div className="flex items-center gap-8">
         <div className="flex items-center gap-6">
-          {NAV_LINKS.map(({ to, label, end }) => (
+          {links.map(({ to, label, end }) => (
             <NavLink
               key={to}
               to={to}

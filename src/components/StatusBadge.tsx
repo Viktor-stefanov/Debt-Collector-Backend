@@ -1,6 +1,6 @@
-export type CreditorStatus = 'paid' | 'active' | 'scheduled' | 'pending' | 'overdue'
+export type ClientStatus = 'paid' | 'active' | 'scheduled' | 'pending' | 'overdue'
 
-const STATUS_STYLES: Record<CreditorStatus, { label: string; dot: string; text: string; border: string }> = {
+const STATUS_STYLES: Record<ClientStatus, { label: string; dot: string; text: string; border: string }> = {
   paid: {
     label: 'Paid',
     dot: 'bg-mint-500',
@@ -33,7 +33,7 @@ const STATUS_STYLES: Record<CreditorStatus, { label: string; dot: string; text: 
   },
 }
 
-export function StatusBadge({ status }: { status: CreditorStatus }) {
+export function StatusBadge({ status }: { status: ClientStatus }) {
   const { label, dot, text, border } = STATUS_STYLES[status]
 
   return (

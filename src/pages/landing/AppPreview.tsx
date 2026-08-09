@@ -98,15 +98,15 @@ export function AppPreview() {
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-line" />
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-line" />
           <span className="mx-auto max-w-[280px] flex-1 rounded-card border border-line bg-surface px-3 py-1.5 text-center text-micro text-muted/70">
-            app.creditortracker.eu/creditors
+            app.clienttracker.eu/clients
           </span>
         </div>
 
         <div className="px-5 pt-5 pb-6">
           <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-eyebrow uppercase text-accent">My creditors</p>
-              <p className="mt-2 font-display text-display-md text-fg xl:text-display-lg">Creditors</p>
+              <p className="text-eyebrow uppercase text-accent">My clients</p>
+              <p className="mt-2 font-display text-display-md text-fg xl:text-display-lg">Clients</p>
             </div>
             <div className="sm:text-right">
               <p className="text-eyebrow uppercase text-muted">Total outstanding</p>

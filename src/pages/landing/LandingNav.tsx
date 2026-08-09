@@ -18,7 +18,7 @@ export function LandingNav() {
         </a>
         <div className="ml-auto flex items-center gap-3.5">
           <Link
-            to="/login"
+            to="/signup"
             className="text-eyebrow uppercase text-muted transition-colors hover:text-fg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Log in
