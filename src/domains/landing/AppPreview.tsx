@@ -91,8 +91,9 @@ const ROWS: PreviewRow[] = [
 
 export function AppPreview() {
   return (
-    <section className="px-6 md:px-8 lg:px-11 pb-12 2xl:pb-20 3xl:pb-24">
-      <div className="mx-auto w-full max-w-7xl 2xl:max-w-8xl 3xl:max-w-9xl overflow-hidden rounded-card border border-line bg-bg">
+    {/* lifted over the hero's lower scrim so the two read as one composition, not two stacked bands */}
+    <section className="relative z-10 -mt-24 px-6 md:-mt-28 md:px-8 lg:px-11 pb-12 2xl:-mt-32 2xl:pb-20 3xl:pb-24">
+      <div className="mx-auto w-full max-w-7xl 2xl:max-w-8xl 3xl:max-w-9xl overflow-hidden rounded-card border border-line bg-bg shadow-lacquer">
         <div className="flex items-center gap-3 border-b border-line px-3.5 py-2.5">
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-line" />
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-line" />
