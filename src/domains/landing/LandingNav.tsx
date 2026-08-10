@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Logo } from '../../components/Logo'
-import { useTheme } from '../../theme/ThemeContext'
+import { Logo } from '../shared/components/ui/Logo'
+import { useTheme } from '../shared/theme/ThemeContext'
 
 export function LandingNav() {
   const { theme, toggleTheme } = useTheme()

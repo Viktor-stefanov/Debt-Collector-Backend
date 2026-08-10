@@ -2,9 +2,30 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { useCreateClient } from '../lib/clients'
-import { ApiError } from '../lib/api'
-import { TextField } from '../components/TextField'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { ApiError, apiFetch } from '../shared/api/http'
+import { clientsQueryKey } from '../shared/hooks/useClients'
+import { TextField } from '../shared/components/ui/TextField'
+
+type ClientCreateInput = {
+  name: string
+  reference: string
+  original_principal: string
+  interest_rate: string
+  term_months: number
+}
+
+// The endpoint returns the full client record, but this page only routes to the new id.
+type CreatedClient = { id: string }
+
+function useCreateClient() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (input: ClientCreateInput) =>
+      apiFetch<CreatedClient>('/clients', { method: 'POST', body: JSON.stringify(input) }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: clientsQueryKey }),
+  })
+}
 
 // Money and rate stay strings end-to-end so decimal precision survives the round trip to the API.
 const decimal = (min: number, error: string) =>

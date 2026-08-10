@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom'
-import { useAuth } from '../auth/AuthContext'
-import { useTheme } from '../theme/ThemeContext'
-import { Logo } from './Logo'
+import { useAuth } from '../../store/AuthContext'
+import { useTheme } from '../../theme/ThemeContext'
+import { Logo } from '../ui/Logo'
 
 type NavItem = { to: string; label: string; end?: boolean }
 

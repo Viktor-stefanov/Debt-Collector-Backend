@@ -3,8 +3,8 @@ import { Navigate } from 'react-router-dom'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { useAuth } from '../auth/AuthContext'
-import { useClients } from '../lib/clients'
+import { useAuth } from '../shared/store/AuthContext'
+import { useClients } from '../shared/hooks/useClients'
 import {
   useCreateUser,
   useDeleteUser,
@@ -12,10 +12,10 @@ import {
   useRevokeClient,
   useUsers,
   type AdminUser,
-} from '../lib/users'
-import { ApiError } from '../lib/api'
-import { TextField } from '../components/TextField'
-import { CheckboxField } from '../components/CheckboxField'
+} from './hooks/users'
+import { ApiError } from '../shared/api/http'
+import { TextField } from '../shared/components/ui/TextField'
+import { CheckboxField } from '../shared/components/ui/CheckboxField'
 
 function message(err: unknown, fallback: string) {
   return err instanceof ApiError ? err.message : fallback

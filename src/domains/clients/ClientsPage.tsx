@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
-import { useClients, type ClientListItem } from '../lib/clients'
-import { formatCurrency, formatDate, formatRate, initials } from '../lib/format'
-import { StatusBadge } from '../components/StatusBadge'
+import { useClients } from '../shared/hooks/useClients'
+import type { ClientListItem } from '../shared/types/client'
+import { formatCurrency, formatDate, formatRate, initials } from '../shared/utils/format'
+import { StatusBadge } from '../shared/components/ui/StatusBadge'
 
 function ClientRow({ client }: { client: ClientListItem }) {
   const isOverdue = client.status === 'overdue'
