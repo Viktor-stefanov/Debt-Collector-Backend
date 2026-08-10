@@ -7,6 +7,7 @@ import { ComingSoonPage } from './domains/shared/pages/ComingSoonPage'
 import { NotFoundPage } from './domains/shared/pages/NotFoundPage'
 import { LoginPage } from './domains/auth/LoginPage'
 import { RegisterPage } from './domains/auth/RegisterPage'
+import { DashboardPage } from './domains/dashboard/DashboardPage'
 import { ClientsPage } from './domains/clients/ClientsPage'
 import { ClientDetailPage } from './domains/clients/ClientDetailPage'
 import { NewClientPage } from './domains/clients/NewClientPage'
@@ -60,7 +61,7 @@ function App() {
           </ProtectedRoute>
         }
       >
-        <Route index element={<Placeholder label="Dashboard" />} />
+        <Route index element={<DashboardPage />} />
         <Route path="clients" element={<ClientsPage />} />
         <Route path="clients/new" element={<NewClientPage />} />
         <Route path="clients/:clientId" element={<ClientDetailPage />} />
