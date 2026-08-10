@@ -1,4 +1,4 @@
-export type ClientStatus = 'paid' | 'active' | 'scheduled' | 'pending' | 'overdue'
+import type { ClientStatus } from '../../types/client'
 
 const STATUS_STYLES: Record<ClientStatus, { label: string; dot: string; text: string; border: string }> = {
   paid: {

@@ -2,10 +2,10 @@ import { Navigate, Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { useAuth } from '../../auth/AuthContext'
-import { Logo } from '../../components/Logo'
-import { TextField } from '../../components/TextField'
-import { CheckboxField } from '../../components/CheckboxField'
+import { useAuth } from '../shared/store/AuthContext'
+import { Logo } from '../shared/components/ui/Logo'
+import { TextField } from '../shared/components/ui/TextField'
+import { CheckboxField } from '../shared/components/ui/CheckboxField'
 
 const loginSchema = z.object({
   email: z.email({ error: 'Enter a valid email address.' }),

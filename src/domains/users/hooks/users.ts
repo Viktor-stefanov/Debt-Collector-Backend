@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { apiFetch } from './api'
+import { apiFetch } from '../../shared/api/http'
 
 export type ClientRef = {
   id: string

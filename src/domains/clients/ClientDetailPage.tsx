@@ -1,7 +1,46 @@
 import { useParams } from 'react-router-dom'
-import { useClientDetail } from '../lib/clients'
-import { formatCurrency, formatDate, formatRate, initials } from '../lib/format'
-import { StatusBadge } from '../components/StatusBadge'
+import { useQuery } from '@tanstack/react-query'
+import { apiFetch } from '../shared/api/http'
+import { clientsQueryKey } from '../shared/hooks/useClients'
+import type { ClientStatus } from '../shared/types/client'
+import { formatCurrency, formatDate, formatRate, initials } from '../shared/utils/format'
+import { StatusBadge } from '../shared/components/ui/StatusBadge'
+
+type PaymentScheduleEntry = {
+  due_date: string
+  amount: string
+  status: 'due_next' | 'scheduled'
+}
+
+type PaymentHistoryEntry = {
+  paid_date: string
+  method: string | null
+  amount: string
+}
+
+type ClientDetail = {
+  id: string
+  name: string
+  reference: string
+  status: ClientStatus
+  term_months: number
+  interest_rate: string
+  outstanding_amount: string
+  original_principal: string
+  next_payment_date: string | null
+  next_payment_amount: string | null
+  repaid_amount: string
+  repaid_percentage: number
+  payment_schedule: PaymentScheduleEntry[]
+  payment_history: PaymentHistoryEntry[]
+}
+
+function useClientDetail(clientId: string) {
+  return useQuery({
+    queryKey: [...clientsQueryKey, clientId],
+    queryFn: () => apiFetch<ClientDetail>(`/clients/${clientId}`),
+  })
+}
 
 function StatCard({ label, value, sublabel }: { label: string; value: string; sublabel: string }) {
   return (

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Footer } from '../../components/Footer'
+import { Footer } from '../shared/components/layout/Footer'
 import { LandingNav } from './LandingNav'
 import { Hero } from './Hero'
 import { AppPreview } from './AppPreview'
