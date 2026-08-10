@@ -18,7 +18,7 @@ export function CtaBand() {
           </p>
           {/* Focus ring uses the dark token, not the usual accent one — this button sits on gold. */}
           <Link
-            to="/signup"
+            to="/sign-up"
             className="inline-flex h-12 w-full items-center justify-center rounded-card bg-accent-fg px-7 text-button uppercase text-accent transition-opacity hover:opacity-90 md:w-auto outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-fg"
           >
             Create free account

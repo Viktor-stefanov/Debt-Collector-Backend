@@ -21,7 +21,7 @@ export function Hero() {
 
         <div className="flex w-full flex-col items-center gap-2.5 sm:w-auto sm:flex-row">
           <Link
-            to="/signup"
+            to="/sign-up"
             className="inline-flex h-12 items-center rounded-card bg-accent px-7 text-button uppercase text-accent-fg transition-colors hover:bg-accent-hover w-full justify-center sm:w-auto outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Create free account

@@ -106,7 +106,7 @@ export function RegisterPage() {
         <p className="mt-7 border-t border-line pt-5 text-center text-caption text-muted/70">
           Already have an account?{' '}
           <Link
-            to="/signup"
+            to="/sign-up"
             className="rounded-card text-accent outline-none transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Sign in

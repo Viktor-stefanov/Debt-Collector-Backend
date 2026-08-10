@@ -1,6 +1,7 @@
 import { createContext, useContext, type ReactNode } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { fetchMe, login, logout, register } from '../api/auth'
+// Aliased: the context exposes its own signIn/signUp wrappers under those names.
+import { fetchMe, logout, signIn as signInRequest, signUp as signUpRequest } from '../api/auth'
 import { ApiError } from '../api/http'
 import type { User } from '../types/user'
 
@@ -38,12 +39,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   })
 
   const signInMutation = useMutation({
-    mutationFn: login,
+    mutationFn: signInRequest,
     onSuccess: (signedInUser) => queryClient.setQueryData(authQueryKey, signedInUser),
   })
 
   const signUpMutation = useMutation({
-    mutationFn: register,
+    mutationFn: signUpRequest,
     onSuccess: (newUser) => queryClient.setQueryData(authQueryKey, newUser),
   })
 

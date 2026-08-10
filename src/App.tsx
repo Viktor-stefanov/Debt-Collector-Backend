@@ -44,8 +44,8 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<LandingRoute />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/signup" element={<RegisterPage />} />
+      <Route path="/sign-in" element={<LoginPage />} />
+      <Route path="/sign-up" element={<RegisterPage />} />
       <Route path="/forgot-password" element={<ComingSoonPage title="Forgot password" />} />
       <Route path="/request-access" element={<ComingSoonPage title="Request access" />} />
       <Route path="/privacy" element={<ComingSoonPage title="Privacy" />} />
