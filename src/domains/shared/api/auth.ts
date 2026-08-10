@@ -6,12 +6,12 @@ export function fetchMe() {
   return apiFetch<User>('/auth/me').catch(() => null)
 }
 
-export function login(credentials: Credentials) {
-  return apiFetch<User>('/auth/login', { method: 'POST', body: JSON.stringify(credentials) })
+export function signIn(credentials: Credentials) {
+  return apiFetch<User>('/auth/sign-in', { method: 'POST', body: JSON.stringify(credentials) })
 }
 
-export function register(credentials: Credentials) {
-  return apiFetch<User>('/auth/register', { method: 'POST', body: JSON.stringify(credentials) })
+export function signUp(credentials: Credentials) {
+  return apiFetch<User>('/auth/sign-up', { method: 'POST', body: JSON.stringify(credentials) })
 }
 
 export function logout() {

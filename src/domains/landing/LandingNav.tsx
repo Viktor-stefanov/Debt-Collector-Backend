@@ -18,13 +18,13 @@ export function LandingNav() {
         </a>
         <div className="ml-auto flex items-center gap-3.5">
           <Link
-            to="/signup"
+            to="/sign-up"
             className="text-eyebrow uppercase text-muted transition-colors hover:text-fg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Log in
           </Link>
           <Link
-            to="/signup"
+            to="/sign-up"
             className="inline-flex h-10 items-center rounded-card bg-accent px-4 text-button uppercase text-accent-fg transition-colors hover:bg-accent-hover outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {/* full label overflows narrow phones at this tracking */}
