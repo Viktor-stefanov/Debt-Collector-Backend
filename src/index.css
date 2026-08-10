@@ -33,7 +33,16 @@
   --font-display: "Bodoni Moda", serif;
   --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
+  /* extends the 5 stock breakpoints; 1920px sits above a 16" MBP (1728) and below a 5K display (2560) */
+  --breakpoint-3xl: 120rem;
+
+  --container-8xl: 90rem;
+  --container-9xl: 100rem;
+
   /* DISPLAY — font-display, tracking -0.02em */
+  --text-display-5xl: 124px; --text-display-5xl--line-height: 0.86; --text-display-5xl--letter-spacing: -0.03em; --text-display-5xl--font-weight: 900;
+  --text-display-4xl: 108px; --text-display-4xl--line-height: 0.88; --text-display-4xl--letter-spacing: -0.03em; --text-display-4xl--font-weight: 900;
+  --text-display-3xl: 92px; --text-display-3xl--line-height: 0.9;  --text-display-3xl--letter-spacing: -0.02em; --text-display-3xl--font-weight: 900;
   --text-display-2xl: 72px; --text-display-2xl--line-height: 0.92; --text-display-2xl--letter-spacing: -0.02em; --text-display-2xl--font-weight: 900;
   --text-display-xl: 56px;  --text-display-xl--line-height: 0.94;  --text-display-xl--letter-spacing: -0.02em;  --text-display-xl--font-weight: 900;
   --text-display-lg: 44px;  --text-display-lg--line-height: 1;     --text-display-lg--letter-spacing: -0.02em;  --text-display-lg--font-weight: 900;
@@ -48,6 +57,7 @@
   --text-figure-sm: 15px; --text-figure-sm--line-height: 1.2; --text-figure-sm--font-weight: 700;
 
   /* BODY / UI — font-sans */
+  --text-body-xl: 20px; --text-body-xl--line-height: 1.5;
   --text-body-lg: 17px; --text-body-lg--line-height: 1.55;
   --text-body: 15px;    --text-body--line-height: 1.6;
   --text-body-sm: 14px; --text-body-sm--line-height: 1.55;

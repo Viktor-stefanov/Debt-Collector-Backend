@@ -23,7 +23,7 @@ export function Logo({ withWordmark = true, size = 'sm', className = '' }: LogoP
         CT
       </span>
       {withWordmark && (
-        <span className={`font-display text-fg ${wordmarkSizes[size]}`}>Creditor Tracker</span>
+        <span className={`font-display text-fg ${wordmarkSizes[size]}`}>Client Tracker</span>
       )}
     </div>
   )

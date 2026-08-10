@@ -1,7 +1,46 @@
 import { useParams } from 'react-router-dom'
-import { useCreditorDetail } from '../lib/creditors'
-import { formatCurrency, formatDate, formatRate, initials } from '../lib/format'
-import { StatusBadge } from '../components/StatusBadge'
+import { useQuery } from '@tanstack/react-query'
+import { apiFetch } from '../shared/api/http'
+import { clientsQueryKey } from '../shared/hooks/useClients'
+import type { ClientStatus } from '../shared/types/client'
+import { formatCurrency, formatDate, formatRate, initials } from '../shared/utils/format'
+import { StatusBadge } from '../shared/components/ui/StatusBadge'
+
+type PaymentScheduleEntry = {
+  due_date: string
+  amount: string
+  status: 'due_next' | 'scheduled'
+}
+
+type PaymentHistoryEntry = {
+  paid_date: string
+  method: string | null
+  amount: string
+}
+
+type ClientDetail = {
+  id: string
+  name: string
+  reference: string
+  status: ClientStatus
+  term_months: number
+  interest_rate: string
+  outstanding_amount: string
+  original_principal: string
+  next_payment_date: string | null
+  next_payment_amount: string | null
+  repaid_amount: string
+  repaid_percentage: number
+  payment_schedule: PaymentScheduleEntry[]
+  payment_history: PaymentHistoryEntry[]
+}
+
+function useClientDetail(clientId: string) {
+  return useQuery({
+    queryKey: [...clientsQueryKey, clientId],
+    queryFn: () => apiFetch<ClientDetail>(`/clients/${clientId}`),
+  })
+}
 
 function StatCard({ label, value, sublabel }: { label: string; value: string; sublabel: string }) {
   return (
@@ -13,12 +52,12 @@ function StatCard({ label, value, sublabel }: { label: string; value: string; su
   )
 }
 
-export function DebtDetailPage() {
-  const { creditorId } = useParams<{ creditorId: string }>()
-  const { data, isPending, error } = useCreditorDetail(creditorId!)
+export function ClientDetailPage() {
+  const { clientId } = useParams<{ clientId: string }>()
+  const { data, isPending, error } = useClientDetail(clientId!)
 
-  if (isPending) return <p className="text-muted">Loading debt detail…</p>
-  if (error) return <p className="text-danger">Failed to load debt: {error.message}</p>
+  if (isPending) return <p className="text-muted">Loading client detail…</p>
+  if (error) return <p className="text-danger">Failed to load client: {error.message}</p>
 
   return (
     <div className="w-full max-w-5xl px-6 py-10">
@@ -80,6 +119,13 @@ export function DebtDetailPage() {
               </tr>
             </thead>
             <tbody>
+              {data.payment_schedule.length === 0 && (
+                <tr>
+                  <td colSpan={3} className="px-2 py-6 text-caption text-muted">
+                    No payments scheduled yet.
+                  </td>
+                </tr>
+              )}
               {data.payment_schedule.map((entry) => (
                 <tr key={entry.due_date}>
                   <td className="border-b border-line px-2 py-3 text-caption text-fg">{formatDate(entry.due_date)}</td>
@@ -115,6 +161,13 @@ export function DebtDetailPage() {
               </tr>
             </thead>
             <tbody>
+              {data.payment_history.length === 0 && (
+                <tr>
+                  <td colSpan={3} className="px-2 py-6 text-caption text-muted">
+                    Nothing paid yet.
+                  </td>
+                </tr>
+              )}
               {data.payment_history.map((entry) => (
                 <tr key={`${entry.paid_date}-${entry.method}`}>
                   <td className="border-b border-line px-2 py-3 text-caption text-fg">{formatDate(entry.paid_date)}</td>
